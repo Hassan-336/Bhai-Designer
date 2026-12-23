@@ -3,13 +3,14 @@
    ============================================================ */
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,800;0,900;1,500;1,800&family=JetBrains+Mono:wght@500;700&display=swap');
 
+/* ============================================================
+   OLD BLUE THEME (BACKUP — comment hata kar wapis blue use kar sakte ho)
+   ============================================================
 :root {
-  /* ---- Fonts (ek hi jagah) ---- */
   --font-body: 'Poppins', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-mono: 'Poppins', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
-  /* ---- Sizes ---- */
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-md: 1.0625rem;
@@ -18,16 +19,15 @@
   --pill-radius: 999px;
   --ease: cubic-bezier(.7, 0, .2, 1);
 
-  /* ---- Colors: default = Blue ---- */
   --bg: #1e2fff;
-  --bg-2: #3a4bff;           /* soft glow */
+  --bg-2: #3a4bff;
   --fg: #ffffff;
   --fg-muted: rgba(255, 255, 255, .75);
   --surface: rgba(255, 255, 255, .12);
   --border: rgba(255, 255, 255, .3);
-  --accent: #ffffff;         /* buttons */
-  --accent-fg: #1e2fff;      /* text on buttons */
-  --highlight: #ffb14a;      /* underline / secondary seconds hand */
+  --accent: #ffffff;
+  --accent-fg: #1e2fff;
+  --highlight: #ffb14a;
   --bubble-bg: #ffffff;
   --bubble-fg: #1e2fff;
 }
@@ -47,6 +47,60 @@
 [data-theme='client'] {
   --bg: #16208f;
   --bg-2: #2b3bff;
+  --highlight: #ffd24a;
+  --bubble-bg: #fff6e0;
+}
+   ============================================================ */
+
+
+
+/* ============================================================
+   NEW BLACK THEME (ACTIVE) — Blue ki jagah Black colors
+   ============================================================ */
+:root {
+  /* ---- Fonts (ek hi jagah) ---- */
+  --font-body: 'Poppins', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: 'Poppins', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* ---- Sizes ---- */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1.0625rem;
+  --fs-xl: clamp(3rem, 9vw, 8rem);
+  --radius: 14px;
+  --pill-radius: 999px;
+  --ease: cubic-bezier(.7, 0, .2, 1);
+
+  /* ---- Colors: Black (pehle Blue tha) ---- */
+  --bg: #0d0d0f;
+  --bg-2: #232329;           /* soft glow */
+  --fg: #ffffff;
+  --fg-muted: rgba(255, 255, 255, .75);
+  --surface: rgba(255, 255, 255, .10);
+  --border: rgba(255, 255, 255, .24);
+  --accent: #ffffff;         /* buttons */
+  --accent-fg: #0d0d0f;      /* text on buttons */
+  --highlight: #ffb14a;      /* underline / secondary seconds hand */
+  --bubble-bg: #ffffff;
+  --bubble-fg: #0d0d0f;
+}
+
+[data-theme='cream'] {
+  --bg: #f5ecd9;
+  --bg-2: #ffffff;
+  --fg: #111111;
+  --fg-muted: rgba(17, 17, 17, .72);
+  --surface: rgba(17, 17, 17, .07);
+  --border: rgba(17, 17, 17, .24);
+  --accent: #111111;
+  --accent-fg: #f5ecd9;
+  --highlight: #ff5a36;
+}
+
+[data-theme='client'] {
+  --bg: #08080a;
+  --bg-2: #1c1c22;
   --highlight: #ffd24a;
   --bubble-bg: #fff6e0;
 }
