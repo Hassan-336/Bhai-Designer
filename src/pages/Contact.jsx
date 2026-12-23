@@ -44,7 +44,7 @@ export default function Contact() {
     setIsSubmitting(true)
     setErrorMessage('')
 
-    const recipientEmail = CONTACT_INFO.email || 'ahsanmahmood.design@gmail.com'
+    const recipientEmail = CONTACT_INFO.email || 'm.ahsanmahmood126@gmail.com'
     const subjectLine =
       mode === 'project'
         ? `💼 New Project Inquiry: ${formData.name || 'Client'} (${formData.service})`

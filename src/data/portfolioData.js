@@ -47,9 +47,9 @@ if (typeof window !== 'undefined') {
 /* 📬 Contact & Owner Information */
 export const CONTACT_INFO = {
   // 👈 Apna email yahan likhein (Form submit hone par is email par direct message aayega):
-  email: 'ahsanmahmood.design@gmail.com',
-  whatsapp: '+92 300 1234567',
-  whatsappUrl: 'https://wa.me/923001234567',
+  email: 'm.ahsanmahmood126@gmail.com',
+  whatsapp: '+92 308 4583430',
+  whatsappUrl: 'https://wa.me/923084583430',
   instagram: '@bhai_designer',
   instagramUrl: 'https://instagram.com',
   cvFile: '/Ahsan-Mahmood-CV.pdf',

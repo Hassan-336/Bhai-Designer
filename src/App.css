@@ -149,6 +149,32 @@
   text-align: center;
 }
 
+.home-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.home-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 22, 85, 0.25);
+  transition: background .3s;
+}
+
+[data-theme='cream'] .home-bg::after {
+  background: rgba(245, 236, 217, 0.35);
+}
+
+[data-theme='client'] .home-bg::after {
+  background: rgba(22, 32, 143, 0.35);
+}
+
 .home-bottom {
   position: relative;
   display: flex;
@@ -329,7 +355,7 @@
 /* ---------- Inner pages ---------- */
 .page {
   min-height: 100vh;
-  padding: 150px 8vw 140px;
+  padding: 150px 2vw 140px;
 }
 
 .page h1 {
@@ -412,7 +438,8 @@
 
 /* ---------- Image Marquee Slider ---------- */
 :root {
-  --marquee-speed: 95s; /* 👈 Speed: e.g. 70s = normal, 95s = smooth & slow, 130s = very slow */
+  --marquee-speed: 95s;
+  /* 👈 Speed: e.g. 70s = normal, 95s = smooth & slow, 130s = very slow */
   --marquee-gap: 26px;
 }
 
@@ -665,6 +692,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   display: block;
 }
 

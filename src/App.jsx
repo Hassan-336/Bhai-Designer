@@ -2,14 +2,18 @@ import { useState, useEffect, useRef } from 'react'
 import { Routes, Route, NavLink, Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useMotionValueEvent } from 'framer-motion'
 import logo from './assets/logo.png' // 👈 apna logo yahan replace karo: src/assets/logo.png
+import ahsanBg from './assets/ahsan.jpeg'
+import ahsanAbout from './assets/ahsan-about.jpeg'
 import Design from './pages/Design'
 import Logofolio from './pages/Logofolio'
 import Contact from './pages/Contact'
+import HireMe from './pages/HireMe'
 import MarqueeSlider from './components/MarqueeSlider/MarqueeSlider'
 import Lightbox from './components/Lightbox/Lightbox'
 import './App.css'
 
 new Image().src = logo // logo ko pehle hi load shuru kar do
+new Image().src = ahsanBg
 
 /* 📁 Images auto-load: bas file src/assets/<page-folder>/ mein daal do, code change nahi karna */
 const glob = (files) => Object.entries(files).sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true })).map(([, url]) => url)
@@ -29,7 +33,7 @@ const LOGOS = (() => {
   return names.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
     .map((name) => ({ name, color: color[name] || bw[name], bw: color[name] ? bw[name] : undefined, only: !color[name] }))
 })()
-const ABOUT_PHOTO = glob(import.meta.glob('./assets/about/*.{jpg,jpeg,png,webp,gif,svg}', { eager: true, query: '?url', import: 'default' }))[0]
+const ABOUT_PHOTO = glob(import.meta.glob('./assets/about/*.{jpg,jpeg,png,webp,gif,svg}', { eager: true, query: '?url', import: 'default' }))[0] || ahsanAbout
 
 /* ✏️ Apni marzi se yahan messages change karo */
 const CLIENT_MESSAGES = [
@@ -114,6 +118,7 @@ function Bubbles({ items }) {
 function Home({ theme, bubbles }) {
   return (
     <motion.main className="home" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+      <div className="home-bg" style={{ backgroundImage: `url(${ahsanBg})` }} aria-hidden="true" />
       {theme === 'client' && <Bubbles items={bubbles} />}
       <motion.div className="logo-wrap"
         initial={{ scale: 0.8, opacity: 0, y: 20 }} animate={{ scale: 1, opacity: 1, y: 0 }}
@@ -315,6 +320,7 @@ export default function App() {
           <NavLink to="/logofolio" className={link}>Logofolio</NavLink>
           <NavLink to="/design" className={link}>Design</NavLink>
           <NavLink to="/branding" className={link}>Branding</NavLink>
+          <NavLink to="/hire" className={(o) => link(o) + ' nav-hire'}>Hire Me</NavLink>
         </nav>
         <div className="nav-right">
           <div className="switcher" role="group" aria-label="Theme Color Switcher">
@@ -354,6 +360,7 @@ export default function App() {
           <Route path="/logofolio" element={<Logofolio />} />
           <Route path="/design" element={<Design />} />
           <Route path="/branding" element={<Page title="Branding" text="Complete brand identities." folder="branding" />} />
+          <Route path="/hire" element={<HireMe />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>
       </AnimatePresence>
