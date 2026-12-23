@@ -149,19 +149,19 @@
 }
 
 .lf-ticker-item {
-  width: 118px;
-  height: 82px;
+  width: 148px;
+  height: 106px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: transparent;
   border: 0;
-  padding: 6px;
+  padding: 2px;
   box-sizing: border-box;
   cursor: pointer;
   flex-shrink: 0;
   transition: transform 0.22s ease, opacity 0.22s ease;
-  opacity: 0.88;
+  opacity: 0.92;
 }
 
 .lf-ticker-item:hover {
@@ -596,13 +596,13 @@
   }
 
   .lf-ticker {
-    padding: 16px 0;
+    padding: 18px 0;
     margin-bottom: 28px;
   }
 
   .lf-ticker-item {
-    width: 90px;
-    height: 62px;
+    width: 120px;
+    height: 88px;
   }
 
   .lf-cta-strip {
@@ -647,7 +647,7 @@
   }
 
   .lf-ticker-item {
-    width: 78px;
-    height: 54px;
+    width: 106px;
+    height: 78px;
   }
 }

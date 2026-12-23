@@ -47,7 +47,7 @@ const CLIENT_MESSAGES = [
 
 const THEMES = [
   { id: 'cream', label: 'Cream', color: '#f5ecd9', border: 'rgba(30, 47, 255, 0.35)', title: 'Cream theme' },
-  { id: 'black', label: 'Blue', color: '#000000ff', border: 'rgba(255, 255, 255, 0.5)', title: 'Electric Blue theme' },
+  { id: 'blue', label: 'black', color: '#000000ff', border: 'rgba(255, 255, 255, 0.5)', title: 'Electric Blue theme' },
   { id: 'client', label: 'Favor', color: '#ffd24a', border: 'rgba(0, 0, 0, 0.25)', title: 'Client Favor theme' },
 ]
 
