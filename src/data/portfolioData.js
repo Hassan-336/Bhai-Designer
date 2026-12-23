@@ -30,18 +30,27 @@ export const LOGOS = (() => {
     }))
 })()
 
-/* ⚡ Preload all logos in browser cache immediately so they appear with 0ms delay */
+/* ⚡ Preload logos when browser is idle so Hero image loads first with 0 competition */
 if (typeof window !== 'undefined') {
-  LOGOS.forEach((l) => {
-    if (l.color) {
-      const img = new Image()
-      img.src = l.color
-    }
-    if (l.bw) {
-      const img = new Image()
-      img.src = l.bw
-    }
-  })
+  const preloadLogos = () => {
+    LOGOS.forEach((l) => {
+      if (l.color) {
+        const img = new Image()
+        img.decoding = 'async'
+        img.src = l.color
+      }
+      if (l.bw) {
+        const img = new Image()
+        img.decoding = 'async'
+        img.src = l.bw
+      }
+    })
+  }
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(preloadLogos, { timeout: 2500 })
+  } else {
+    setTimeout(preloadLogos, 1200)
+  }
 }
 
 /* 📬 Contact & Owner Information */

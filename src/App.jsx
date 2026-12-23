@@ -46,8 +46,8 @@ const CLIENT_MESSAGES = [
 ]
 
 const THEMES = [
-  { id: 'cream', label: 'Cream', color: '#f5ecd9', border: 'rgba(30, 47, 255, 0.35)', title: 'Cream theme' },
-  { id: 'blue', label: 'black', color: '#000000ff', border: 'rgba(255, 255, 255, 0.5)', title: 'Electric Blue theme' },
+  { id: 'cream', label: 'Cream', color: '#f5ecd9', border: 'rgba(17, 17, 17, 0.35)', title: 'Cream theme' },
+  { id: 'blue', label: 'Black', color: '#0d0d0f', border: 'rgba(255, 255, 255, 0.5)', title: 'Black theme' },
   { id: 'client', label: 'Favor', color: '#ffd24a', border: 'rgba(0, 0, 0, 0.25)', title: 'Client Favor theme' },
 ]
 
@@ -120,7 +120,7 @@ function Home({ theme, bubbles }) {
     <motion.main className="home" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       {/* Centered Background Portrait — fits any image cleanly without cropping head */}
       <div className="home-bg-stage" aria-hidden="true">
-        <img src={ahsanBg} alt="" className="home-bg-img" />
+        <img src={ahsanBg} alt="" className="home-bg-img" fetchPriority="high" decoding="async" />
       </div>
       <div className="home-bg-scrim" aria-hidden="true" />
 
@@ -302,7 +302,7 @@ function About() {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState('cream')
+  const [theme, setTheme] = useState('blue')
   const location = useLocation()
   const [bubbles, setBubbles] = useState([])
   const count = useRef(0)
