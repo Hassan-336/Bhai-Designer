@@ -50,9 +50,13 @@ export default function Contact() {
         ? `💼 New Project Inquiry: ${formData.name || 'Client'} (${formData.service})`
         : `💡 New Portfolio Suggestion from ${formData.name || 'A Visitor'}`
 
+    const controller = new AbortController()
+    const timeoutId = setTimeout(() => controller.abort(), 8000)
+
     try {
       const response = await fetch(`https://formsubmit.co/ajax/${recipientEmail}`, {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
@@ -60,6 +64,8 @@ export default function Contact() {
         body: JSON.stringify({
           _subject: subjectLine,
           _template: 'table',
+          _captcha: 'false',
+          ...(formData.email ? { _replyto: formData.email } : {}),
           'Inquiry Type': mode === 'project' ? 'Project / Hire' : 'Suggestion / Feedback',
           Name: formData.name || 'Not specified',
           Email: formData.email || 'Not specified',
@@ -68,16 +74,22 @@ export default function Contact() {
         }),
       })
 
-      if (response.ok) {
+      const data = await response.json().catch(() => ({}))
+      if (response.ok && data.success !== 'false' && data.success !== false) {
         setIsSubmitted(true)
       } else {
-        // Fallback: If network restriction or initial submission
-        setIsSubmitted(true)
+        setErrorMessage(
+          data.message || 'Email service took too long or needs activation. Please try again or use WhatsApp for instant reply.',
+        )
       }
-    } catch {
-      // Graceful fallback for offline / isolated environments
-      setIsSubmitted(true)
+    } catch (err) {
+      setErrorMessage(
+        err.name === 'AbortError'
+          ? 'Email server is responding slowly. Please try again or message directly on WhatsApp.'
+          : 'Could not reach email service right now. Please try WhatsApp for instant delivery.',
+      )
     } finally {
+      clearTimeout(timeoutId)
       setIsSubmitting(false)
     }
   }
@@ -265,6 +277,12 @@ export default function Contact() {
                     className="natural-textarea"
                   />
                 </div>
+
+                {errorMessage && (
+                  <p role="alert" style={{ color: '#ffb14a', fontSize: '0.88rem', fontWeight: 600 }}>
+                    {errorMessage}
+                  </p>
+                )}
 
                 <button
                   type="submit"

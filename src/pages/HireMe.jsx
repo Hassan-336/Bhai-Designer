@@ -111,6 +111,7 @@ export default function HireMe() {
   const [form, setForm] = useState({ name: '', email: '', details: '' })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
   const [copied, setCopied] = useState(false)
 
   const toggleDeliverable = (title) => {
@@ -155,14 +156,21 @@ export default function HireMe() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setErrorMessage('')
     const recipient = CONTACT_INFO.email || 'm.ahsanmahmood126@gmail.com'
+    const controller = new AbortController()
+    const timeoutId = setTimeout(() => controller.abort(), 8000)
+
     try {
-      await fetch(`https://formsubmit.co/ajax/${recipient}`, {
+      const response = await fetch(`https://formsubmit.co/ajax/${recipient}`, {
         method: 'POST',
+        signal: controller.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           _subject: `🚀 New Hire Inquiry: ${form.name || 'Client'} — ${engagement}`,
           _template: 'table',
+          _captcha: 'false',
+          ...(form.email ? { _replyto: form.email } : {}),
           Engagement: engagement,
           Deliverables: selectedDeliverables.join(', ') || 'Not specified',
           Timeline: timeline,
@@ -171,10 +179,22 @@ export default function HireMe() {
           Brief: form.details,
         }),
       })
-      setIsSubmitted(true)
-    } catch {
-      setIsSubmitted(true)
+      const data = await response.json().catch(() => ({}))
+      if (response.ok && data.success !== 'false' && data.success !== false) {
+        setIsSubmitted(true)
+      } else {
+        setErrorMessage(
+          data.message || 'Email service needs activation or took too long. Please use WhatsApp for instant reply.',
+        )
+      }
+    } catch (err) {
+      setErrorMessage(
+        err.name === 'AbortError'
+          ? 'Email server is responding slowly. Please try again or send directly on WhatsApp.'
+          : 'Could not reach email service right now. Please send directly on WhatsApp.',
+      )
     } finally {
+      clearTimeout(timeoutId)
       setIsSubmitting(false)
     }
   }
@@ -507,6 +527,12 @@ export default function HireMe() {
                     onChange={(e) => setForm((p) => ({ ...p, details: e.target.value }))}
                   />
                 </div>
+
+                {errorMessage && (
+                  <p role="alert" style={{ color: 'var(--highlight)', fontSize: '0.9rem', fontWeight: 700, margin: 0 }}>
+                    {errorMessage}
+                  </p>
+                )}
 
                 <div className="brief-submit-row">
                   <button
