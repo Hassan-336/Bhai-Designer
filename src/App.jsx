@@ -118,22 +118,51 @@ function Bubbles({ items }) {
 function Home({ theme, bubbles }) {
   return (
     <motion.main className="home" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <div className="home-bg" style={{ backgroundImage: `url(${ahsanBg})` }} aria-hidden="true" />
+      {/* Centered Background Portrait — fits any image cleanly without cropping head */}
+      <div className="home-bg-stage" aria-hidden="true">
+        <img src={ahsanBg} alt="" className="home-bg-img" />
+      </div>
+      <div className="home-bg-scrim" aria-hidden="true" />
+
       {theme === 'client' && <Bubbles items={bubbles} />}
-      <motion.div className="logo-wrap"
-        initial={{ scale: 0.8, opacity: 0, y: 20 }} animate={{ scale: 1, opacity: 1, y: 0 }}
-        transition={{ type: 'spring', stiffness: 120, damping: 14 }}
-        whileHover={{ scale: 1.05, rotate: -2 }}>
-        <h1 className="sr-only">Ahsan Mahmood - Graphic Designer</h1>
-        <div className="logo" style={{ '--logo': `url(${logo})` }} role="img" aria-label="Ahsan Mahmood logo" />
-      </motion.div>
-      <div className="home-bottom">
-        <p className="tagline">
-          <b>A job title</b> <i>that always gets asked to do things for free, saying it's just a</i>{' '}
-          <u>'small favor.'</u>
-        </p>
-        <Link to="/logofolio" className="cta" id="cta-work">View my work →</Link>
-        <span className="hint">↗ Top right se theme change karke dekho</span>
+
+      {/* 3-Column Editorial Layout: Logo LEFT | Person CENTER | Text & CTAs RIGHT */}
+      <div className="home-grid">
+        <motion.div className="home-col-left"
+          initial={{ x: -24, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
+          <motion.div className="logo-wrap"
+            whileHover={{ scale: 1.04, rotate: -1.5 }}>
+            <h1 className="sr-only">Ahsan Mahmood - Graphic Designer</h1>
+            <div className="logo" style={{ '--logo': `url(${logo})` }} role="img" aria-label="Ahsan Mahmood logo" />
+          </motion.div>
+          <span className="home-eyebrow-tag">Brand · Packaging · Pre-Press</span>
+        </motion.div>
+
+        <div className="home-col-center" aria-hidden="true" />
+
+        <motion.div className="home-col-right"
+          initial={{ x: 24, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}>
+          <div className="home-status-pill">
+            <span className="home-status-dot" aria-hidden="true" />
+            <span>Available for Freelance &amp; Remote</span>
+          </div>
+
+          <p className="tagline">
+            <b>A job title</b> <i>that always gets asked to do things for free, saying it's just a</i>{' '}
+            <u>'small favor.'</u>
+          </p>
+
+          <div className="home-actions">
+            <Link to="/logofolio" className="cta" id="cta-work">View my work →</Link>
+            <Link to="/hire" className="cta cta-secondary" id="cta-hire">Hire Me</Link>
+          </div>
+
+          <span className="hint">↗ Top right se theme change karke dekho</span>
+        </motion.div>
       </div>
     </motion.main>
   )
@@ -273,7 +302,7 @@ function About() {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState('blue')
+  const [theme, setTheme] = useState('cream')
   const location = useLocation()
   const [bubbles, setBubbles] = useState([])
   const count = useRef(0)
