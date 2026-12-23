@@ -1,0 +1,653 @@
+/* ============================================================
+   LOGOFOLIO PAGE — Bold Bento Studio Gallery + Inspector Modal
+   ============================================================ */
+
+.logofolio-page {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-bottom: 140px;
+}
+
+/* ---------- Editorial Header ---------- */
+.lf-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+  margin-top: 8px;
+  margin-bottom: 36px;
+}
+
+.lf-header-copy {
+  max-width: 600px;
+}
+
+.lf-title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 5.6rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.lf-title span {
+  color: var(--highlight);
+}
+
+.logofolio-page .lf-subtitle {
+  margin-top: 14px;
+  font-size: var(--fs-md);
+  line-height: 1.65;
+  color: var(--fg-muted);
+}
+
+.lf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.lf-count-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: var(--pill-radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+}
+
+.lf-count-pill strong {
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: var(--highlight);
+}
+
+.lf-count-pill span {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fg-muted);
+}
+
+.lf-toggle-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: var(--pill-radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.lf-toggle-group button {
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font: 700 0.74rem/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 8px 13px;
+  border-radius: var(--pill-radius);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.lf-toggle-group button.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* ---------- Kinetic Logo Ticker Ribbon (Zero-Glitch Infinite Loop) ---------- */
+.lf-ticker {
+  --ticker-gap: clamp(28px, 4vw, 52px);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  padding: 22px 0;
+  margin-bottom: 40px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: #faf8f3;
+}
+
+.lf-ticker-viewport {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  user-select: none;
+}
+
+.lf-ticker-track {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--ticker-gap);
+  padding-right: var(--ticker-gap);
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  animation: lf-marquee 42s linear infinite;
+}
+
+.lf-ticker:hover .lf-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes lf-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.lf-ticker-item {
+  width: 118px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 6px;
+  box-sizing: border-box;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+  opacity: 0.88;
+}
+
+.lf-ticker-item:hover {
+  transform: scale(1.12);
+  opacity: 1;
+}
+
+.lf-ticker-item img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+/* ---------- Main Bento / Big Grid Gallery ---------- */
+.lf-gallery {
+  display: grid;
+  gap: 18px;
+}
+
+.lf-gallery.mode-bento {
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-flow: dense;
+}
+
+.lf-gallery.mode-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.lf-tile {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  min-height: 240px;
+  padding: 0;
+  border-radius: calc(var(--radius) * 1.4);
+  background: #faf8f3;
+  border: 2px solid transparent;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.28s var(--ease), box-shadow 0.28s ease, border-color 0.25s ease;
+}
+
+.lf-gallery.mode-bento .lf-tile.tile-hero {
+  grid-column: span 2;
+  grid-row: span 2;
+  min-height: 498px;
+}
+
+.lf-tile:hover {
+  transform: translateY(-6px);
+  border-color: var(--highlight);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.24);
+  z-index: 3;
+}
+
+.lf-tile-index {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  font: 800 0.72rem/1 var(--font-mono);
+  color: rgba(17, 19, 26, 0.42);
+  letter-spacing: 0.08em;
+  z-index: 2;
+}
+
+.lf-tile-action {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font: 700 0.68rem/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 6px 10px;
+  border-radius: var(--pill-radius);
+  background: #11131a;
+  color: #ffffff;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 2;
+}
+
+.lf-tile:hover .lf-tile-action {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Generous big logo stage so logos pop clearly without clipping */
+.lf-logo-stage {
+  position: relative;
+  width: 84%;
+  height: 84%;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lf-tile:hover .lf-logo-stage {
+  transform: scale(1.06);
+}
+
+.lf-img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: opacity 0.28s ease, filter 0.28s ease;
+}
+
+/* Color mode states */
+.lf-gallery.color-hover .lf-img-bw {
+  opacity: 1;
+}
+.lf-gallery.color-hover .lf-img-color {
+  opacity: 0;
+}
+.lf-gallery.color-hover .lf-img-color.no-bw-pair {
+  opacity: 1;
+  filter: grayscale(1) contrast(1.2);
+}
+.lf-gallery.color-hover .lf-tile:hover .lf-img-bw {
+  opacity: 0;
+}
+.lf-gallery.color-hover .lf-tile:hover .lf-img-color {
+  opacity: 1;
+  filter: none;
+}
+
+.lf-gallery.color-color .lf-img-bw {
+  opacity: 0;
+}
+.lf-gallery.color-color .lf-img-color {
+  opacity: 1;
+  filter: none;
+}
+
+.lf-gallery.color-mono .lf-img-bw {
+  opacity: 1;
+}
+.lf-gallery.color-mono .lf-img-color {
+  opacity: 0;
+}
+.lf-gallery.color-mono .lf-img-color.no-bw-pair {
+  opacity: 1;
+  filter: grayscale(1) contrast(1.25);
+}
+
+/* ---------- Bottom CTA Strip ---------- */
+.lf-cta-strip {
+  margin-top: 64px;
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: calc(var(--radius) * 1.5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.lf-cta-strip h2 {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.lf-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 28px;
+  border-radius: var(--pill-radius);
+  background: var(--accent);
+  color: var(--accent-fg);
+  font: 800 var(--fs-sm)/1 var(--font-body);
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+
+.lf-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+}
+
+/* ---------- Inspector Modal ---------- */
+.lf-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(8, 10, 22, 0.86);
+  backdrop-filter: blur(14px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.lf-modal {
+  width: min(760px, 95vw);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: calc(var(--radius) * 1.6);
+  background: #141724;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+}
+
+.lf-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lf-modal-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lf-modal-num {
+  font: 800 0.72rem/1 var(--font-mono);
+  padding: 6px 10px;
+  border-radius: var(--pill-radius);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--highlight);
+}
+
+.lf-modal-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.lf-modal-close:hover {
+  transform: rotate(90deg);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.lf-modal-stage {
+  position: relative;
+  flex: 1 1 auto;
+  height: clamp(260px, 54vh, 460px);
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 4vw, 36px);
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: background 0.25s ease;
+}
+
+.lf-modal-stage.bg-light {
+  background: #faf8f3;
+}
+
+.lf-modal-stage.bg-dark {
+  background: #11131a;
+}
+
+.lf-modal-stage.bg-blue {
+  background: #1e2fff;
+}
+
+.lf-modal-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 1;
+}
+
+.lf-modal-stage img.force-mono {
+  filter: grayscale(1) contrast(1.25);
+}
+
+.lf-modal-bar {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #141724;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lf-modal-switches {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lf-mini-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--pill-radius);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.lf-mini-switch button {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font: 700 0.72rem/1 var(--font-mono);
+  padding: 7px 12px;
+  border-radius: var(--pill-radius);
+  cursor: pointer;
+}
+
+.lf-mini-switch button.active {
+  background: #ffffff;
+  color: #11131a;
+}
+
+.lf-bg-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lf-bg-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.2s;
+}
+
+.lf-bg-dot.active {
+  border-color: var(--highlight);
+  transform: scale(1.18);
+}
+
+.lf-modal-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.lf-modal-nav button {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font: 700 0.78rem/1 var(--font-mono);
+  padding: 9px 16px;
+  border-radius: var(--pill-radius);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.lf-modal-nav button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .lf-gallery.mode-bento {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .lf-gallery.mode-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .lf-header {
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  .lf-controls {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .lf-gallery.mode-bento,
+  .lf-gallery.mode-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .lf-gallery.mode-bento .lf-tile.tile-hero {
+    grid-column: span 2;
+    grid-row: span 1;
+    aspect-ratio: 16 / 11;
+    min-height: 210px;
+  }
+
+  .lf-tile {
+    min-height: 160px;
+    border-radius: var(--radius);
+  }
+
+  .lf-tile-action {
+    display: none;
+  }
+
+  .lf-ticker {
+    padding: 16px 0;
+    margin-bottom: 28px;
+  }
+
+  .lf-ticker-item {
+    width: 90px;
+    height: 62px;
+  }
+
+  .lf-cta-strip {
+    margin-top: 44px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lf-cta-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .lf-modal-overlay {
+    padding: 12px;
+  }
+
+  .lf-modal-stage {
+    height: clamp(220px, 46vh, 360px);
+    padding: 18px;
+  }
+
+  .lf-modal-bar {
+    justify-content: center;
+    padding: 12px 14px;
+  }
+
+  .lf-modal-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .lf-modal-nav button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .lf-toggle-group button {
+    padding: 7px 10px;
+    font-size: 0.68rem;
+  }
+
+  .lf-ticker-item {
+    width: 78px;
+    height: 54px;
+  }
+}
